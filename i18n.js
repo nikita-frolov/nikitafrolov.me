@@ -4,6 +4,7 @@
     "Product designer ✦ B2B продукты и внутренние системы": "Product designer ✦ B2B products and internal systems",
     "Проектирую сложные B2B-сервисы и внутренние системы уже 10 лет — от геосервисов до финансовых платформ. Работаю с бизнес-процессами, данными и дизайн-системами.": "For 10 years, I have been designing complex B2B services and internal systems—from location-based services to financial platforms. I work with business processes, data, and design systems.",
     "Проекты": "Projects",
+    "Работа над онбордингом в приложении и плавным переходом к платной версии": "Worked on in-app onboarding and making it easier for users to upgrade to the paid version.",
     "Система инвестиционного планирования": "Investment Planning System",
     "Ростелеком ИТ": "Rostelecom IT",
     "Запуск и работа над внутреннним корпоративным продуктом для финансового планирования и анализа проектов компании": "Launched and developed an internal corporate product for financial planning and project analysis.",
