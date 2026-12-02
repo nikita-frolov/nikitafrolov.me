@@ -215,14 +215,27 @@
         link.setAttribute("href", original);
         return;
       }
-      const target = new URL(original, window.location.href);
+      const target = new URL(original, document.baseURI);
+      if (original.startsWith("index.html#")) {
+        const home = new URL("en/", document.baseURI);
+        home.hash = target.hash;
+        link.setAttribute("href", home.pathname + home.hash);
+        return;
+      }
       target.searchParams.set("lang", "en");
-      link.setAttribute("href", `${target.pathname.split("/").pop()}${target.search}${target.hash}`);
+      link.setAttribute("href", target.pathname + target.search + target.hash);
     });
   }
 
-  const params = new URLSearchParams(window.location.search);
-  let language = params.get("lang") === "en" ? "en" : "ru";
+  const defaultLanguage = document.documentElement.lang;
+  const isPortfolioHome = document.body.hasAttribute("data-portfolio-home");
+
+  function getLanguage() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("lang") === "en" ? "en" : defaultLanguage;
+  }
+
+  let language = getLanguage();
   window.siteLanguage = language;
   window.t = (value) => language === "en" ? translate(value) : value;
   translatePage(language);
@@ -230,7 +243,7 @@
   document.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;
     const link = event.target.closest("[data-lang]");
-    if (!link) return;
+    if (!link || isPortfolioHome) return;
     event.preventDefault();
     language = link.getAttribute("data-lang") === "en" ? "en" : "ru";
     window.siteLanguage = language;
@@ -242,8 +255,7 @@
   });
 
   window.addEventListener("popstate", () => {
-    const nextParams = new URLSearchParams(window.location.search);
-    language = nextParams.get("lang") === "en" ? "en" : "ru";
+    language = getLanguage();
     window.siteLanguage = language;
     translatePage(language);
   });
